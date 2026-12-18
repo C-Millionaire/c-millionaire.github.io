@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer Tax Set-Aside Calculator: How Much to Save</title>
+<meta name="description" content="Free calculator for freelancers: enter a payment and your tax rate to see how much to set aside and how much is safe to spend, plus a quarterly planner.">
+<link rel="canonical" href="https://c-millionaire.github.io/tax-set-aside-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much of each payment should I set aside for tax?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your income level and local rules. Some freelancers start from their estimated combined tax rate and add a small buffer. Enter your own rate in the calculator and it will show the amount to set aside and the amount left to spend."}}, {"@type": "Question", "name": "What is the buffer for?", "acceptedAnswer": {"@type": "Answer", "text": "The buffer adds extra percentage points on top of your tax rate. It gives you some protection if your income turns out higher than expected, if you owe more than you estimated, or if a client pays late."}}, {"@type": "Question", "name": "Should I set aside money from gross income or from profit?", "acceptedAnswer": {"@type": "Answer", "text": "Tax is often calculated on profit, meaning income minus allowable expenses, but rules vary. Setting aside a percentage of every payment received is simple and slightly cautious, and you can adjust the rate once you know your real figures."}}, {"@type": "Question", "name": "Where should I keep the set-aside money?", "acceptedAnswer": {"@type": "Answer", "text": "Many freelancers keep it in a separate savings account so it is not mixed with everyday spending. That is a personal choice, not a requirement."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">Plain Sheets</a>
+<nav aria-label="Main"><a href="freelance-hourly-rate-calculator.html">Hourly rate calculator</a><a href="tax-set-aside-calculator.html">Tax set-aside calculator</a></nav></div></header>
+<main class="wrap">
+<h1>Freelancer Tax Set-Aside Calculator</h1>
+<p class="lead">Find out how much of a payment to put aside for tax, and how much is safe to spend. Use the quarterly table to plan the year. Results update as you type.</p>
+<section class="tool" aria-labelledby="tool1-h"><h2 id="tool1-h" style="margin-top:0">Single payment or month</h2>
+<div class="grid two">
+<div class="field"><label for="amount">Payment received (or monthly income)</label><input type="number" id="amount" inputmode="decimal" min="0" step="any" value="2000"></div>
+<div class="field"><label for="taxPct">Tax rate (%)</label><input type="number" id="taxPct" inputmode="decimal" min="0" step="any" value="25" aria-describedby="taxPct-h"><span class="hint" id="taxPct-h">Your own combined estimate.</span></div>
+<div class="field"><label for="buffer">Extra buffer (%, optional)</label><input type="number" id="buffer" inputmode="decimal" min="0" step="any" value="5" aria-describedby="buffer-h"><span class="hint" id="buffer-h">Added to the tax rate.</span></div>
+<div class="field"><label for="currency">Currency symbol (optional)</label><input type="text" id="currency" value="$" maxlength="4" autocomplete="off"><span class="hint" id="currency-h">Only changes how results are displayed.</span></div>
+</div>
+<div class="results" aria-live="polite">
+<p>Set aside for tax</p><p class="big" id="rSet">-</p>
+<dl><dt>Safe to spend</dt><dd id="rSafe">-</dd><dt>Rate used (tax + buffer)</dt><dd id="rRate">-</dd></dl>
+</div></section>
+<section class="tool" aria-labelledby="tool2-h"><h2 id="tool2-h" style="margin-top:0">Quarterly mode</h2>
+<p>Enter the income you received in each quarter. The tax rate, buffer and currency symbol above are used.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Quarter</th><th scope="col">Income</th><th scope="col">Set aside</th><th scope="col">Safe to spend</th></tr></thead>
+<tbody>
+<tr><th scope="row">Q1</th><td><label class="sr" for="q1" style="position:absolute;left:-9999px">Q1 income</label><input type="number" id="q1" inputmode="decimal" min="0" step="any" value=""></td><td id="qs1">-</td><td id="qf1">-</td></tr><tr><th scope="row">Q2</th><td><label class="sr" for="q2" style="position:absolute;left:-9999px">Q2 income</label><input type="number" id="q2" inputmode="decimal" min="0" step="any" value=""></td><td id="qs2">-</td><td id="qf2">-</td></tr><tr><th scope="row">Q3</th><td><label class="sr" for="q3" style="position:absolute;left:-9999px">Q3 income</label><input type="number" id="q3" inputmode="decimal" min="0" step="any" value=""></td><td id="qs3">-</td><td id="qf3">-</td></tr><tr><th scope="row">Q4</th><td><label class="sr" for="q4" style="position:absolute;left:-9999px">Q4 income</label><input type="number" id="q4" inputmode="decimal" min="0" step="any" value=""></td><td id="qs4">-</td><td id="qf4">-</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td id="qtI">-</td><td id="qtS">-</td><td id="qtF">-</td></tr></tfoot>
+</table></div></section>
+<noscript><p class="note">This calculator needs JavaScript. The formula is explained below.</p></noscript>
+
+<h2>How the calculation works</h2>
+<p>The calculator adds your tax rate and your optional buffer to get one rate, then applies it to the income you enter.</p>
+<ul>
+<li><strong>Set aside</strong> = income × (tax rate + buffer) ÷ 100.</li>
+<li><strong>Safe to spend</strong> = income − set aside.</li>
+</ul>
+<p>The combined rate is capped at 100%. The quarterly table does the same sum for each quarter and adds up the totals.</p>
+<h2>Worked example</h2>
+<p>A client pays you 1,000. Your estimated tax rate is 25% and you add a 5% buffer. The combined rate is 30%, so you set aside 300 and 700 is safe to spend. If you receive 1,000 in each of four quarters, you set aside 1,200 over the year.</p>
+<h2>Why set money aside at all</h2>
+<p>Employees usually have tax taken before they are paid. Freelancers often receive the full amount and pay later, so a large bill can arrive months after the money has been spent. Moving a fixed share of each payment into a separate place as it arrives makes that bill predictable.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Guessing a tax rate that is too low and being short when the bill arrives.</li>
+<li>Spending the whole payment first and trying to save the rest later.</li>
+<li>Forgetting that the rate you owe can rise as your income rises.</li>
+<li>Not updating the percentage after your first real tax bill shows you the actual number.</li>
+<li>Counting money that is still owed to you as money you can spend.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much of each payment should I set aside for tax?</summary><p>It depends on your income level and local rules. Some freelancers start from their estimated combined tax rate and add a small buffer. Enter your own rate in the calculator and it will show the amount to set aside and the amount left to spend.</p></details>
+<details><summary>What is the buffer for?</summary><p>The buffer adds extra percentage points on top of your tax rate. It gives you some protection if your income turns out higher than expected, if you owe more than you estimated, or if a client pays late.</p></details>
+<details><summary>Should I set aside money from gross income or from profit?</summary><p>Tax is often calculated on profit, meaning income minus allowable expenses, but rules vary. Setting aside a percentage of every payment received is simple and slightly cautious, and you can adjust the rate once you know your real figures.</p></details>
+<details><summary>Where should I keep the set-aside money?</summary><p>Many freelancers keep it in a separate savings account so it is not mixed with everyday spending. That is a personal choice, not a requirement.</p></details>
+<p class="note"><strong>Not tax or financial advice.</strong> These calculators give rough estimates from the numbers you enter. Tax rules differ by country, region and situation, so check your local rules or ask a qualified accountant.</p>
+<aside class="cta" aria-labelledby="cta-h">
+<h2 id="cta-h">Prefer a spreadsheet?</h2>
+<p>We also make finance workbooks for freelancers. The <a href="https://claudiusb.gumroad.com/l/freelancer-finance-tracker-lite">free LITE workbook</a> logs income and expenses and gives a monthly profit summary. There is also a <a href="https://claudiusb.gumroad.com/l/freelancer-finance-tracker">paid version</a> with invoices and a dashboard.</p>
+</aside>
+</main>
+<footer class="site"><div class="wrap">Plain Sheets · Built with AI assistance (Claude) · Not tax advice</div></footer>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

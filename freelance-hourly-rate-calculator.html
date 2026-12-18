@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator: Find Your Minimum Rate</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your take-home goal, expenses, tax rate, weeks off and billable hours to get a minimum hourly and day rate.">
+<link rel="canonical" href="https://c-millionaire.github.io/freelance-hourly-rate-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good freelance hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single number. It depends on your living costs, expenses, taxes, how many hours you can realistically bill, and what your market pays. The calculator gives you a minimum, meaning the rate below which you would fall short of your take-home goal."}}, {"@type": "Question", "name": "Why not just divide my yearly salary goal by 2,080 hours?", "acceptedAnswer": {"@type": "Answer", "text": "That figure assumes you are paid for every working hour of the year. Freelancers also spend time on admin, marketing and finding clients, take time off, and pay their own expenses and taxes, so the hours you can actually bill are fewer."}}, {"@type": "Question", "name": "What tax rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your own combined estimate, for example income tax plus any self-employment contributions, as a share of your profit. This tool does not know your local rules, so ask an accountant or check your tax authority if you are unsure."}}, {"@type": "Question", "name": "Should I charge more than the minimum rate?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. The minimum covers your goal with no slack. Many freelancers add a margin for slow months, unpaid gaps between projects and rate negotiations."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">Plain Sheets</a>
+<nav aria-label="Main"><a href="freelance-hourly-rate-calculator.html">Hourly rate calculator</a><a href="tax-set-aside-calculator.html">Tax set-aside calculator</a></nav></div></header>
+<main class="wrap">
+<h1>Freelance Hourly Rate Calculator</h1>
+<p class="lead">Work out the lowest hourly and day rate that still covers your take-home goal, business expenses and taxes. Results update as you type.</p>
+<section class="tool" aria-labelledby="tool-h"><h2 id="tool-h" style="margin-top:0">Your numbers</h2>
+<div class="grid two">
+<div class="field"><label for="takeHome">Desired yearly take-home income</label><input type="number" id="takeHome" inputmode="decimal" min="0" step="any" value="60000" aria-describedby="takeHome-h"><span class="hint" id="takeHome-h">What you want to keep after tax and expenses.</span></div>
+<div class="field"><label for="expenses">Yearly business expenses</label><input type="number" id="expenses" inputmode="decimal" min="0" step="any" value="6000" aria-describedby="expenses-h"><span class="hint" id="expenses-h">Software, equipment, insurance, co-working, etc.</span></div>
+<div class="field"><label for="taxPct">Tax rate (%)</label><input type="number" id="taxPct" inputmode="decimal" min="0" step="any" value="25" aria-describedby="taxPct-h"><span class="hint" id="taxPct-h">Your own combined estimate, as a share of profit.</span></div>
+<div class="field"><label for="weeksOff">Weeks off per year</label><input type="number" id="weeksOff" inputmode="decimal" min="0" step="any" value="4" aria-describedby="weeksOff-h"><span class="hint" id="weeksOff-h">Holidays, sick days, public holidays.</span></div>
+<div class="field"><label for="hoursPerWeek">Billable hours per week</label><input type="number" id="hoursPerWeek" inputmode="decimal" min="0" step="any" value="25" aria-describedby="hoursPerWeek-h"><span class="hint" id="hoursPerWeek-h">Hours you invoice, not hours you work.</span></div>
+<div class="field"><label for="currency">Currency symbol (optional)</label><input type="text" id="currency" value="$" maxlength="4" autocomplete="off"><span class="hint" id="currency-h">Only changes how results are displayed.</span></div>
+</div>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<div class="results" id="out" aria-live="polite">
+<p>Minimum hourly rate</p><p class="big" id="rHourly">-</p>
+<dl>
+<dt>Day rate (8 hours)</dt><dd id="rDaily">-</dd>
+<dt>Monthly revenue needed</dt><dd id="rMonthly">-</dd>
+</dl>
+<h3>Breakdown (per year)</h3>
+<dl>
+<dt>Take-home goal</dt><dd id="bTake">-</dd>
+<dt>Tax set aside</dt><dd id="bTax">-</dd>
+<dt>Business expenses</dt><dd id="bExp">-</dd>
+<dt>Total revenue needed</dt><dd id="bRev">-</dd>
+<dt>Working weeks</dt><dd id="bWeeks">-</dd>
+<dt>Billable hours</dt><dd id="bHours">-</dd>
+</dl></div></section>
+<noscript><p class="note">This calculator needs JavaScript. The formula is explained below so you can work it out by hand.</p></noscript>
+
+<h2>How the calculation works</h2>
+<p>The calculator starts from the money you want to keep and works backwards to what you need to invoice.</p>
+<ol>
+<li><strong>Profit before tax</strong> = take-home goal ÷ (1 − tax rate).</li>
+<li><strong>Revenue needed</strong> = profit before tax + business expenses.</li>
+<li><strong>Billable hours</strong> = (52 − weeks off) × billable hours per week.</li>
+<li><strong>Hourly rate</strong> = revenue needed ÷ billable hours. The day rate is that rate times 8, and monthly revenue is revenue needed ÷ 12.</li>
+</ol>
+<h2>Worked example</h2>
+<p>Suppose you want to take home 60,000, expect 6,000 of expenses, estimate a 25% tax rate, take 4 weeks off and bill 25 hours a week. Profit before tax is 60,000 ÷ 0.75 = 80,000. Add expenses and you need 86,000 in revenue. You work 48 weeks and bill 1,200 hours, so the minimum rate is about 71.67 per hour, or roughly 573 for an 8-hour day.</p>
+<h2>Why billable hours are lower than working hours</h2>
+<p>Many freelancers find that only about 50 to 70 percent of their working time can be billed to clients. The rest goes on sending invoices, answering emails, finding new work, learning and bookkeeping. If you work 40 hours a week, a billable figure of 20 to 28 hours is a reasonable starting guess. Replace it with your own numbers once you have tracked your time for a few weeks.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using total working hours instead of billable hours, which makes the rate far too low.</li>
+<li>Forgetting weeks off, sick days and public holidays.</li>
+<li>Leaving out expenses such as software, equipment, insurance and accounting fees.</li>
+<li>Applying the tax rate to take-home pay instead of to profit before tax.</li>
+<li>Treating the minimum rate as the price to charge, with no room for slow months.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a good freelance hourly rate?</summary><p>There is no single number. It depends on your living costs, expenses, taxes, how many hours you can realistically bill, and what your market pays. The calculator gives you a minimum, meaning the rate below which you would fall short of your take-home goal.</p></details>
+<details><summary>Why not just divide my yearly salary goal by 2,080 hours?</summary><p>That figure assumes you are paid for every working hour of the year. Freelancers also spend time on admin, marketing and finding clients, take time off, and pay their own expenses and taxes, so the hours you can actually bill are fewer.</p></details>
+<details><summary>What tax rate should I enter?</summary><p>Enter your own combined estimate, for example income tax plus any self-employment contributions, as a share of your profit. This tool does not know your local rules, so ask an accountant or check your tax authority if you are unsure.</p></details>
+<details><summary>Should I charge more than the minimum rate?</summary><p>Usually yes. The minimum covers your goal with no slack. Many freelancers add a margin for slow months, unpaid gaps between projects and rate negotiations.</p></details>
+<p class="note"><strong>Not tax or financial advice.</strong> These calculators give rough estimates from the numbers you enter. Tax rules differ by country, region and situation, so check your local rules or ask a qualified accountant.</p>
+<aside class="cta" aria-labelledby="cta-h">
+<h2 id="cta-h">Prefer a spreadsheet?</h2>
+<p>We also make finance workbooks for freelancers. The <a href="https://claudiusb.gumroad.com/l/freelancer-finance-tracker-lite">free LITE workbook</a> logs income and expenses and gives a monthly profit summary. There is also a <a href="https://claudiusb.gumroad.com/l/freelancer-finance-tracker">paid version</a> with invoices and a dashboard.</p>
+</aside>
+</main>
+<footer class="site"><div class="wrap">Plain Sheets · Built with AI assistance (Claude) · Not tax advice</div></footer>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
