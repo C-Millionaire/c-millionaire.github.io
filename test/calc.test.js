@@ -51,4 +51,14 @@ t('fmt', () => {
   assert.strictEqual(C.fmt(NaN, '$'), '$0.00');
   assert.strictEqual(C.fmt(Infinity, ''), '0.00');
 });
+t('rate table on the page matches the calculator', () => {
+  const page = require('fs').readFileSync(require('path').join(__dirname, '../freelance-hourly-rate-calculator.html'), 'utf8');
+  const rows = [...page.matchAll(/<tr data-take="(\d+)">(.*?)<\/tr>/g)];
+  assert.strictEqual(rows.length, 7);
+  for (const [, take, cells] of rows) {
+    const got = [...cells.matchAll(/<td>(\d+)<\/td>/g)].map(m => Number(m[1]));
+    const want = [15, 20, 25, 30].map(h => Math.ceil(C.hourlyRate({ takeHome: take, expenses: 6000, taxPct: 25, weeksOff: 4, hoursPerWeek: h }).hourly - 1e-9));
+    assert.deepStrictEqual(got, want);
+  }
+});
 console.log(n + ' tests passed');
