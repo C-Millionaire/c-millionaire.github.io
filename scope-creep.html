@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope Creep: A Tiny Freelancing Game</title>
+<meta name="description" content="A free browser game about freelancing: read the contract, handle ten client messages, and see what hourly rate you really end up with. No sign-up.">
+<link rel="canonical" href="https://c-millionaire.github.io/scope-creep.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">Plain Sheets</a>
+<nav aria-label="Main"><a href="freelance-hourly-rate-calculator.html">Hourly rate calculator</a><a href="tax-set-aside-calculator.html">Tax set-aside calculator</a><a href="libreoffice-freelancer-template.html">LibreOffice template</a></nav></div></header>
+<main class="wrap">
+<h1>Scope Creep: a tiny freelancing game</h1>
+<p class="lead">You agreed to build a bakery's website for $1,500. You planned 30 hours, so that's $50 an hour. Then the messages start.</p>
+<div class="tool"><h2 style="margin-top:0">The contract</h2>
+<ul><li>5 pages, in one language, that work on phones</li><li>A contact form</li><li>2 rounds of revisions</li><li>A one-hour handover call</li></ul>
+<p>Anything else is extra, at $60 an hour. Happy clients say yes to extras more easily. If goodwill hits zero, they leave and pay only half the fee.</p></div>
+<noscript><p class="note">The game needs JavaScript.</p></noscript>
+<div class="tool" id="g-play" hidden>
+<div class="results" style="margin-top:0"><dl><dt>Hours</dt><dd id="g-hours"></dd><dt>Earned</dt><dd id="g-pay"></dd><dt>Your real rate</dt><dd id="g-rate"></dd><dt>Client goodwill</dt><dd id="g-mood"></dd></dl>
+<progress id="g-bar" max="10" value="6" aria-label="Client goodwill" style="width:100%"></progress></div>
+<p id="g-count" class="hint" style="margin-bottom:0"></p>
+<p id="g-text" aria-live="polite" style="font-size:1.25rem;font-weight:600;margin:.25rem 0"></p>
+<p id="g-size"></p>
+<div id="g-choices"><button class="btn" id="g-do">Just do it</button><button class="btn alt" id="g-quote">Quote it as an extra</button><button class="btn alt" id="g-no">Politely decline</button></div>
+<div id="g-after" hidden><p id="g-msg" aria-live="polite"></p><p id="g-why" class="hint"></p><button class="btn" id="g-next">Next message</button></div>
+</div>
+<div class="tool" id="g-end" tabindex="-1" hidden><h2 style="margin-top:0">Project finished</h2><p class="results"><span class="big" id="g-final"></span></p><p id="g-verdict"><strong></strong></p><p id="g-detail"></p><button class="btn" id="g-again">Play again</button></div>
+<p>Wondering what your own rate should be? Try the <a href="freelance-hourly-rate-calculator.html">freelance hourly rate calculator</a>.</p>
+<p class="hint">The bakery is made up, and so are the numbers. Nothing is saved or sent anywhere.</p>
+<script src="scope-creep.js"></script>
+</main>
+<footer class="site"><div class="wrap">Plain Sheets · Built with AI assistance (Claude) · Not tax advice</div></footer>
+</body>
+</html>
