@@ -19,7 +19,7 @@
 <ul>
 <li><strong>A few small sheets, once:</strong> <a href="#copy">copy and paste</a></li>
 <li><strong>Same columns everywhere, nothing to install:</strong> <a href="#formula">a formula</a> (LibreOffice 25.8 or newer)</li>
-<li><strong>Many sheets or files, or columns in a different order:</strong> <a href="#extension">our free extension</a> (LibreOffice 26.8)</li>
+<li><strong>Many sheets or files, or columns in a different order:</strong> <a href="#extension">our free extension</a> (LibreOffice 24.8 or newer)</li>
 </ul>
 <h2 id="copy">1. Copy and paste</h2>
 <ol>
@@ -40,7 +40,7 @@
 </ul>
 <h2 id="extension">3. A free extension: Combine &amp; Unpivot</h2>
 <p>We made this one because we didn't find an extension that does it. It matches columns by heading, keeps date and number formats, and can add a column showing which sheet each row came from. Your existing sheets aren't changed.</p>
-<p><a class="btn" href="https://github.com/C-Millionaire/combine-unpivot-calc/releases/download/v1.0.0/combine-unpivot-1.0.0.oxt">Download the extension (.oxt, 10 KB)</a></p>
+<p><a class="btn" href="https://github.com/C-Millionaire/combine-unpivot-calc/releases/download/v1.0.1/combine-unpivot-1.0.1.oxt">Download the extension (.oxt, 10 KB)</a></p>
 <ol>
 <li>In LibreOffice, open <strong>Tools &gt; Extensions</strong>, click <strong>Add</strong> and choose the downloaded file. Restart LibreOffice if it asks.</li>
 <li>Open your workbook and choose <strong>Tools &gt; Add-Ons &gt; Combine &amp; Unpivot</strong>, then combine sheets or combine files.</li>
@@ -49,7 +49,7 @@
 <img src="img/combine-dialog.png" width="1280" height="860" alt="Dialog listing the sheets January, February and March, with options to match columns by heading and add a source column" loading="lazy">
 <img src="img/combine-result.png" width="1280" height="860" alt="New sheet named Combined with 21 rows from three sheets, and a Source column naming the month" loading="lazy">
 <p class="hint">The screenshots show made-up data.</p>
-<p><strong>Limits:</strong> it needs LibreOffice 26.8 and has only been tested on Linux. Formulas are copied as their results, and colours, borders and merged cells are not copied. It is free under the MIT licence, works offline, and the <a href="https://github.com/C-Millionaire/combine-unpivot-calc">source code</a> is public.</p>
+<p><strong>Limits:</strong> it needs LibreOffice 24.8 or newer and has only been tested on Linux (24.8, 25.2, 25.8 and 26.8). Formulas are copied as their results, and colours, borders and merged cells are not copied. It is free under the MIT licence, works offline, and the <a href="https://github.com/C-Millionaire/combine-unpivot-calc">source code</a> is public.</p>
 <p>The same menu has <strong>Unpivot table</strong>, which turns a wide table (one column per month) into a long list that works better with pivot tables.</p>
 <h2>Frequently asked questions</h2>
 <details><summary>Can I combine sheets that have different columns?</summary><p>With the extension, yes: columns are matched by heading, and a column that exists on only some sheets is left empty for the others. With copy and paste or the formula, every sheet needs the same columns in the same order.</p></details>

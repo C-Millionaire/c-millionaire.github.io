@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make PDF Invoices From a LibreOffice Calc List</title>
+<meta name="description" content="Three ways to turn an invoice list in LibreOffice Calc into PDF invoices: a template, mail merge in Writer, or a free extension.">
+<link rel="canonical" href="https://c-millionaire.github.io/calc-invoice-list-to-pdf.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can one invoice have several lines?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give the rows the same invoice number. The extension puts them on one invoice and adds them up."}}, {"@type": "Question", "name": "Can the invoice be in another language?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The words on the invoice, such as Invoice, Due date and Total, are cells you can change. The menus and dialogs of the extension are in English."}}, {"@type": "Question", "name": "Does it make e-invoices such as Factur-X, XRechnung or Peppol?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes ordinary PDF files. If you must send structured e-invoices, you need another tool."}}, {"@type": "Question", "name": "Does it send the invoices by email?", "acceptedAnswer": {"@type": "Answer", "text": "No. It saves the PDFs in a folder next to your workbook, and you send them yourself. The extension works offline."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">Plain Sheets</a>
+<nav aria-label="Main"><a href="freelance-hourly-rate-calculator.html">Hourly rate calculator</a><a href="tax-set-aside-calculator.html">Tax set-aside calculator</a><a href="libreoffice-freelancer-template.html">LibreOffice template</a></nav></div></header>
+<main class="wrap">
+<h1>Turn an invoice list in LibreOffice Calc into PDF invoices</h1>
+<p class="lead">You already keep your invoices as rows in a spreadsheet. Here is how to get a proper PDF for each one without typing everything again.</p>
+<ul>
+<li><strong>An invoice now and then:</strong> <a href="#template">a template</a> you fill in by hand</li>
+<li><strong>One line per invoice, and you want your own design:</strong> <a href="#merge">mail merge</a> in Writer</li>
+<li><strong>A list, perhaps with several lines per invoice:</strong> <a href="#extension">our free extension</a></li>
+</ul>
+<h2 id="template">1. Fill in a template</h2>
+<p>The <a href="https://extensions.libreoffice.org/">LibreOffice template gallery</a> has many invoice templates. Fill one in, then choose <strong>File &gt; Export As &gt; Export as PDF</strong>. The drawback is that you type the client, number and amount twice: on the invoice and in your list.</p>
+<h2 id="merge">2. Mail merge in Writer</h2>
+<p>Writer can fill a letter from a Calc sheet, one document per row. Design the invoice in Writer, connect the spreadsheet as a data source and insert its columns as fields. When you print the form letter, you can send the output to files, save them as individual documents and take the file name from a column. The <a href="https://books.libreoffice.org/en/WG24/WG2414-MailMerge.html">Writer Guide</a> explains mail merge step by step.</p>
+<p>You control the whole design this way. But each row becomes its own document, so an invoice with three lines needs a workaround.</p>
+<h2 id="extension">3. A free extension: Invoice PDFs</h2>
+<p>We made this one for lists like ours. Rows with the same invoice number become one invoice, and your list isn't changed.</p>
+<p><a class="btn" href="https://github.com/C-Millionaire/invoice-pdfs-calc/releases/download/v1.0.0/invoice-pdfs-1.0.0.oxt">Download the extension (.oxt, 14 KB)</a></p>
+<img src="img/invoice-example.png" width="912" height="862" alt="Example invoice with a logo, client address, due date, three lines, tax and total" loading="lazy">
+<ol>
+<li>In LibreOffice, open <strong>Tools &gt; Extensions</strong>, click <strong>Add</strong> and choose the downloaded file. Restart LibreOffice if it asks.</li>
+<li>Open your workbook, go to the sheet with your invoices and choose <strong>Tools &gt; Add-Ons &gt; Invoice PDFs &gt; Create invoice PDFs</strong>.</li>
+<li>The first time, it adds a sheet called <strong>Invoice settings</strong>. Fill in your details, tax rate and client addresses, and check that it found the right columns.</li>
+<li>Choose the same menu item again and pick the invoices. The PDFs are saved in a folder called Invoices next to your workbook.</li>
+</ol>
+<img src="img/invoice-pick.png" width="1280" height="860" alt="Dialog listing invoices with client and total, with two of them selected" loading="lazy">
+<p class="hint">The pictures show made-up data.</p>
+<h3>What your list needs</h3>
+<ul>
+<li>A heading row, with one column each for the invoice number, the client and the amount. Instead of an amount you can have quantity (or hours) and unit price.</li>
+<li>Optional: date, description and due date. Without a due date, it counts the number of days you choose from the invoice date.</li>
+</ul>
+<p><strong>Limits:</strong> one tax rate per invoice, and one fixed layout. It needs LibreOffice 24.8 or newer with Writer installed, and has only been tested on Linux (24.8, 25.2, 25.8 and 26.8). It is free under the MIT licence, and the <a href="https://github.com/C-Millionaire/invoice-pdfs-calc">source code</a> is public.</p>
+<p class="note"><strong>Check your local rules.</strong> Countries differ on what an invoice must show. The extension doesn't check this for you.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Can one invoice have several lines?</summary><p>Yes. Give the rows the same invoice number. The extension puts them on one invoice and adds them up.</p></details>
+<details><summary>Can the invoice be in another language?</summary><p>Yes. The words on the invoice, such as Invoice, Due date and Total, are cells you can change. The menus and dialogs of the extension are in English.</p></details>
+<details><summary>Does it make e-invoices such as Factur-X, XRechnung or Peppol?</summary><p>No. It makes ordinary PDF files. If you must send structured e-invoices, you need another tool.</p></details>
+<details><summary>Does it send the invoices by email?</summary><p>No. It saves the PDFs in a folder next to your workbook, and you send them yourself. The extension works offline.</p></details>
+<p>No list yet? Our free <a href="libreoffice-freelancer-template.html">income and expense template</a> has the columns it looks for.</p>
+</main>
+<footer class="site"><div class="wrap">Plain Sheets · Built with AI assistance (Claude) · Not tax or legal advice</div></footer>
+</body>
+</html>
