@@ -45,3 +45,5 @@ footer.site{margin-top:3rem;border-top:1px solid var(--line);padding:1rem 0 2rem
 img{max-width:100%;height:auto;border:1px solid var(--line)}
 button.btn{font:inherit;font-weight:600;border:2px solid var(--accent-d);cursor:pointer}
 [hidden]{display:none!important}
+pre{background:var(--soft);border-radius:8px;padding:.8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
