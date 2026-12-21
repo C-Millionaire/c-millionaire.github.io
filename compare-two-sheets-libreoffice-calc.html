@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Two Sheets in LibreOffice Calc: Find What Changed</title>
+<meta name="description" content="Two ways to compare two sheets or two versions of a list in LibreOffice Calc: highlight changed cells, or find added, removed and changed rows by ID. Tested formulas and common pitfalls.">
+<link rel="canonical" href="https://c-millionaire.github.io/compare-two-sheets-libreoffice-calc.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does everything below a deleted row show as changed?", "acceptedAnswer": {"@type": "Answer", "text": "The cell-by-cell method compares positions: row 5 with row 5. Once a row is added or removed, every row below it moves, so it looks different. Use the second method, which matches rows by an ID instead."}}, {"@type": "Question", "name": "Is the comparison case sensitive?", "acceptedAnswer": {"@type": "Answer", "text": "In a new LibreOffice file, yes: \"Folder\" and \"folder\" count as different. A file opened from .xlsx ignores case, as Excel does, so a change in case alone is not flagged. Use EXACT(a;b) in place of a=b if that matters. Looking up an ID ignores case either way, so A100 and a100 count as the same row."}}, {"@type": "Question", "name": "Two IDs look the same but don't match. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one is a number and the other is text (123 and \"123\" or \"00123\"), or one has a space at the end. Check with =ISTEXT(A2), and clean the column with VALUE() or TRIM() before you compare."}}, {"@type": "Question", "name": "What about Edit > Track Changes > Compare Document?", "acceptedAnswer": {"@type": "Answer", "text": "It marks the differences between two whole files. We haven't tested it for this page, so we can't say how well it handles added, removed or re-sorted rows. The ID method on this page doesn't depend on row order."}}, {"@type": "Question", "name": "Can I compare two separate files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the newer file and bring the older one in with Sheet > Insert Sheet from File. Name the two sheets Old and New, and the formulas on this page work as written."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">Plain Sheets</a>
+<nav aria-label="Main"><a href="freelance-hourly-rate-calculator.html">Hourly rate calculator</a><a href="tax-set-aside-calculator.html">Tax set-aside calculator</a><a href="libreoffice-freelancer-template.html">LibreOffice template</a></nav></div></header>
+<main class="wrap">
+<h1>How to compare two sheets in LibreOffice Calc</h1>
+<p class="lead">You have two versions of a list, such as last month's price list and this month's, and want to know what changed: which rows are new, which are gone, and which have different values. Here are two ways, with formulas we tested in LibreOffice 24.8, 25.2, 25.8 and 26.8.</p>
+<p>The examples use two sheets named <strong>Old</strong> and <strong>New</strong>, each with a heading row and data from row 2: ID in column A, product in B, price in C.</p>
+<h2 id="cells">1. Same layout: compare cell by cell</h2>
+<p>Use this when both sheets have the same rows in the same order, and only values may have changed.</p>
+<p><strong>Highlight changed cells.</strong> On the New sheet, select A2:C1000 and choose <strong>Format &gt; Conditional &gt; Condition</strong>. Change <em>Cell value is</em> to <strong>Formula is</strong>, type the formula below and pick a style such as <em>Bad</em>.</p>
+<pre><code>A2&lt;&gt;$Old.A2</code></pre>
+<p><strong>Or list the changes on a third sheet.</strong> Add a sheet, put this in B2 and fill it across and down. Unchanged cells stay empty.</p>
+<pre><code>=IF($Old.B2=$New.B2;"";$Old.B2&amp;" → "&amp;$New.B2)</code></pre>
+<p class="note"><strong>The catch:</strong> this compares positions. If one row was added or deleted, every row below it looks changed. Then use the second method.</p>
+<h2 id="ids">2. Rows match by an ID: find added, removed and changed rows</h2>
+<p>Use this when each row has something unique, such as a product code, invoice number or email address, and rows may have been added, removed or sorted differently.</p>
+<p><strong>New and changed rows.</strong> On the New sheet, put this in D2 and fill it down. It shows <em>Added</em> for IDs that weren't in Old, <em>Changed</em> when the product or price differs, and stays empty otherwise.</p>
+<pre><code>=IF(A2="";"";IF(COUNTIF($Old.$A$2:$A$1000;A2)=0;"Added";IF(AND(VLOOKUP(A2;$Old.$A$2:$C$1000;2;0)=B2;VLOOKUP(A2;$Old.$A$2:$C$1000;3;0)=C2);"";"Changed")))</code></pre>
+<p>Comparing more columns? Add one more <code>VLOOKUP(A2;$Old.$A$2:$Z$1000;n;0)=…</code> inside AND for each, where n is the column's number in the range.</p>
+<p><strong>Removed rows.</strong> On the Old sheet, put this in D2 and fill it down:</p>
+<pre><code>=IF(A2="";"";IF(COUNTIF($New.$A$2:$A$1000;A2)=0;"Removed";""))</code></pre>
+<p><strong>See the old value next to the new one.</strong> In E2 on the New sheet:</p>
+<pre><code>=XLOOKUP(A2;$Old.$A$2:$A$1000;$Old.$C$2:$C$1000;"new")</code></pre>
+<p><strong>Show only the differences.</strong> Click in the heading row and choose <strong>Data &gt; AutoFilter</strong>, then filter column D to Added, Changed or Removed.</p>
+<p class="hint">Use more than 1000 rows? Change 1000 to a larger number everywhere. The formulas leave blank rows alone.</p>
+<h2 id="pitfalls">Things that cause false differences</h2>
+<ul>
+<li><strong>Numbers stored as text.</strong> 123 and "123" don't match, and neither do 123 and "00123". This often happens with IDs from CSV files.</li>
+<li><strong>Spaces at the end.</strong> "A100 " and "A100" don't match. TRIM() removes them.</li>
+<li><strong>Letter case.</strong> See the questions below: it depends on whether the file came from .xlsx.</li>
+<li><strong>Rounding.</strong> Two prices can look the same and still differ in a hidden decimal. Compare ROUND(C2;2) if that's a problem.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Why does everything below a deleted row show as changed?</summary><p>The cell-by-cell method compares positions: row 5 with row 5. Once a row is added or removed, every row below it moves, so it looks different. Use the second method, which matches rows by an ID instead.</p></details>
+<details><summary>Is the comparison case sensitive?</summary><p>In a new LibreOffice file, yes: &quot;Folder&quot; and &quot;folder&quot; count as different. A file opened from .xlsx ignores case, as Excel does, so a change in case alone is not flagged. Use EXACT(a;b) in place of a=b if that matters. Looking up an ID ignores case either way, so A100 and a100 count as the same row.</p></details>
+<details><summary>Two IDs look the same but don&#x27;t match. Why?</summary><p>Usually one is a number and the other is text (123 and &quot;123&quot; or &quot;00123&quot;), or one has a space at the end. Check with =ISTEXT(A2), and clean the column with VALUE() or TRIM() before you compare.</p></details>
+<details><summary>What about Edit &gt; Track Changes &gt; Compare Document?</summary><p>It marks the differences between two whole files. We haven&#x27;t tested it for this page, so we can&#x27;t say how well it handles added, removed or re-sorted rows. The ID method on this page doesn&#x27;t depend on row order.</p></details>
+<details><summary>Can I compare two separate files?</summary><p>Yes. Open the newer file and bring the older one in with Sheet &gt; Insert Sheet from File. Name the two sheets Old and New, and the formulas on this page work as written.</p></details>
+<p>Keeping freelance income in Calc? We also have a free <a href="libreoffice-freelancer-template.html">income and expense template</a>, and a guide to <a href="combine-sheets-libreoffice-calc.html">combining many sheets into one</a>.</p>
+</main>
+<footer class="site"><div class="wrap">Plain Sheets · Built with AI assistance (Claude)</div></footer>
+</body>
+</html>
